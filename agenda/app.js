@@ -74,6 +74,14 @@ function mf(m) {
           })
         ]
       }),
+      c === "Agenda semanal" && (0,d.jsxs)("details", {
+        className: "weekly-previous",
+        "data-previous-appointment": m.id,
+        children: [
+          (0,d.jsx)("summary", {children: "Dados do último atendimento"}),
+          (0,d.jsx)("div", {className: "as-previous-appointment", "aria-live": "polite"})
+        ]
+      }),
       Yg(m),
       pf(m)
     ]

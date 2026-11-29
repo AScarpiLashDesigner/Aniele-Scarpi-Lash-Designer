@@ -19,6 +19,7 @@ window.location.href="./clientes.html";
     flex-shrink: 0;
   }
 }
+.weekly-previous{width:100%;margin:8px 0}.weekly-previous summary{width:fit-content;cursor:pointer;color:#67483e;border:1px solid #ead8d5;border-radius:8px;padding:8px 12px}.weekly-previous[open] summary{margin-bottom:8px}
 .as-previous-appointment{padding:13px;border:1px solid #ead8d5;border-radius:12px;background:#fcf6f3;overflow-wrap:anywhere}
 .as-previous-appointment h3{margin:0 0 7px;color:#67483e;font-size:16px}
 .as-previous-appointment p{margin:5px 0;white-space:pre-wrap}
@@ -30,7 +31,7 @@ window.location.href="./clientes.html";
 <script type="module">
 import {createClient} from "https://esm.sh/@supabase/supabase-js@2.57.0";
 import {showProcedureHistory} from "./procedimentos.js?v=1";
-import {installPreviousAppointment} from "./ultimo-atendimento.js?v=1";
+import {installPreviousAppointment} from "./ultimo-atendimento.js?v=20261129-ultimo";
 const cfg=window.AS_AGENDA_CONFIG;
 function agendaSession(){
   try{return JSON.parse(sessionStorage.getItem("as-agenda-session-v1")||"null")}
@@ -78,7 +79,7 @@ a.href="./clientes.html?cliente="+encodeURIComponent(row.id);a.textContent="Edit
 };
 </script><script>
 (function(){function install(){const nav=document.querySelector("nav");if(!nav||document.getElementById("as-online-requests"))return;const b=document.createElement("button");b.id="as-online-requests";b.type="button";b.textContent="✉ Solicitações online";b.onclick=()=>location.href="./solicitacoes.html";nav.append(b)}new MutationObserver(install).observe(document.getElementById("root"),{childList:true,subtree:true});install()})();
-</script><script>(function(){function install(){const nav=document.querySelector("nav");if(!nav||document.getElementById("as-finance-nav"))return;const b=document.createElement("button");b.type="button";b.id="as-finance-nav";b.textContent="R$ Financeiro";b.onclick=()=>location.href="./financeiro.html";nav.append(b)}new MutationObserver(install).observe(document.getElementById("root"),{childList:true,subtree:true});install()})();</script><noscript>Ative o JavaScript para abrir a agenda.</noscript><script src="./config.js"></script><script src="./excluir-cliente.js?v=20261117-1"></script><script src="./precos.js?v=1"></script><script type="module" src="./app.js?v=20261129-agendar"></script><script src="./manutencoes.js?v=20261129-agendar" defer></script><script src="./desempenho.js?v=20261116-parceria3" defer></script><script src="./pos-atendimento.js?v=20261116-contatos2" defer></script><script src="./painel-inicial.js?v=20261122-atalhos" defer></script><script src="./horarios-livres.js?v=20261125-previa-salva" defer></script><script src="./avaliacoes-nav.js?v=20261116-1" defer></script><script src="../site-privacidade.js?v=20261117-2" defer></script><script src="./acessos-nav.js?v=20261117-2" defer></script></body></html>
+</script><script>(function(){function install(){const nav=document.querySelector("nav");if(!nav||document.getElementById("as-finance-nav"))return;const b=document.createElement("button");b.type="button";b.id="as-finance-nav";b.textContent="R$ Financeiro";b.onclick=()=>location.href="./financeiro.html";nav.append(b)}new MutationObserver(install).observe(document.getElementById("root"),{childList:true,subtree:true});install()})();</script><noscript>Ative o JavaScript para abrir a agenda.</noscript><script src="./config.js"></script><script src="./excluir-cliente.js?v=20261117-1"></script><script src="./precos.js?v=1"></script><script type="module" src="./app.js?v=20261129-ultimo"></script><script src="./manutencoes.js?v=20261129-agendar" defer></script><script src="./desempenho.js?v=20261116-parceria3" defer></script><script src="./pos-atendimento.js?v=20261116-contatos2" defer></script><script src="./painel-inicial.js?v=20261122-atalhos" defer></script><script src="./horarios-livres.js?v=20261125-previa-salva" defer></script><script src="./avaliacoes-nav.js?v=20261116-1" defer></script><script src="../site-privacidade.js?v=20261117-2" defer></script><script src="./acessos-nav.js?v=20261117-2" defer></script></body></html>
 
 
 
