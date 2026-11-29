@@ -9,6 +9,7 @@ const css=document.createElement("style");css.textContent=`
 #as-maint-panel .controls{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}#as-maint-panel .controls button{background:#eee3df;color:#49352f}
 #as-maint-panel .controls button.selected{background:#67483e;color:white}#as-maint-panel .item{background:white;border:1px solid #ebded9;border-radius:12px;padding:15px;margin:10px 0}
 #as-maint-panel .item p{margin:6px 0}#as-maint-panel .tag{font-size:12px;font-weight:700;color:#67483e}#as-maint-panel .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#as-maint-panel button.schedule-maintenance{display:block;margin-top:8px}
 #as-maint-panel .summary{background:#f5eeeb;border-radius:10px;padding:12px;margin:12px 0}
 `;document.head.append(css);
 const layer=document.createElement("div");layer.id="as-maint-layer";layer.innerHTML='<div id="as-maint-panel" role="dialog" aria-modal="true" aria-label="Controle de manutenções"><div class="row"><div><div class="muted">ANIELE SCARPI · LASH DESIGNER</div><h2>Retorno inteligente de clientes</h2></div><button id="as-maint-close">Fechar</button></div><p class="muted">Priorize clientes com manutenção vencida ou prevista para os próximos 7 dias. Quem já tem novo agendamento fica separado. O envio pelo WhatsApp depende de você.</p><div id="as-maint-status" role="status"></div><div id="as-maint-filters" class="controls"></div><div id="as-maint-results"></div></div>';document.body.append(layer);
@@ -29,7 +30,7 @@ const clients=Array.isArray(data.clients)?data.clients:[],appointments=Array.isA
 items=clients.map(client=>{
 const done=appointments.filter(a=>a.clientId===client.id&&a.status==="Realizado"&&localDate(a.date)).sort((a,b)=>b.date.localeCompare(a.date));
 if(!done.length)return null;
-const last=done[0],days=Number(last.days)||Number(client.days)||21,base=localDate(last.date);const due=new Date(base);due.setDate(due.getDate()+days);
+const last=done[0],days=Number(last.days)||Number(client.days)||21,base=localDate(last.date);const customDue=localDate(last.maintenance),due=customDue||new Date(base);if(!customDue)due.setDate(due.getDate()+days);
 const upcoming=appointments.some(a=>a.clientId===client.id&&a.status!=="Realizado"&&a.status!=="Cancelado"&&localDate(a.date)&&localDate(a.date)>=today&&localDate(a.date)>=base);
 const diff=Math.round((due-today)/86400000);const state=upcoming?"scheduled":diff<0?"late":diff<=7?"soon":"future";
 return{client,last,days,due,diff,state}
@@ -47,6 +48,17 @@ for(const item of subset){
 const card=document.createElement("div");card.className="item";const row=document.createElement("div");row.className="row";const title=document.createElement("strong");title.textContent=item.client.name;const tag=document.createElement("span");tag.className="tag";tag.textContent={late:"MANUTENÇÃO ATRASADA",soon:"MANUTENÇÃO PRÓXIMA",scheduled:"JÁ AGENDADA",future:"MANUTENÇÃO FUTURA"}[item.state];row.append(title,tag);card.append(row);
 paragraph(card,"Último atendimento",fmt(localDate(item.last.date))+" · "+(item.last.technique||"Técnica não informada"));paragraph(card,"Manutenção prevista",fmt(item.due)+" ("+item.days+" dias)");if(item.state==="late")paragraph(card,"Atraso",Math.abs(item.diff)+" dia(s)");if(item.state==="soon")paragraph(card,"Quando contatar",item.diff===0?"Manutenção prevista para hoje":item.diff<=3?"Prioridade alta: faltam "+item.diff+" dia(s)":"Nos próximos 7 dias");if(item.state==="scheduled")paragraph(card,"Situação","Existe um próximo agendamento na agenda");
 const phone=digits(item.client.phone);if(phone.length>=10){const msg="Olá, "+item.client.name.split(" ")[0]+"! 💗 Tudo bem? Passando para lembrar que sua manutenção de cílios "+(item.diff<0?"estava prevista para ":"está prevista para ")+fmt(item.due)+". Gostaria que eu verificasse um horário disponível para você? ✨";const a=document.createElement("a");a.className="action";a.target="_blank";a.rel="noopener noreferrer";a.href="https://wa.me/"+(phone.startsWith("55")?phone:"55"+phone)+"?text="+encodeURIComponent(msg);a.textContent="Enviar lembrete pelo WhatsApp";card.append(a)}else paragraph(card,"WhatsApp","Cadastre um número com DDD para enviar lembretes");
+if(item.state !== "scheduled"){
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = "Agendar manutenção";
+  button.className = "schedule-maintenance";
+  button.onclick = () => {
+    if(window.AS_scheduleMaintenance?.(item.last.id)) close();
+    else status.textContent = "Atualize a agenda para agendar esta manutenção.";
+  };
+  card.append(button);
+}
 results.append(card)}
 }
 window.AS_openManutencoes=()=>{layer.classList.add("open");filter="priority";load()};
