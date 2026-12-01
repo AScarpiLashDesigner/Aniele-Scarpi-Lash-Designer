@@ -33,12 +33,17 @@ let le={id:Ue,clientId:H("clientId"),date:H("date"),time:H("time"),duration:+H("
 Consulte e agende pelo Instagram @ascarpi_lashdesigner`;try{await navigator.clipboard.writeText(m),x("Hor\xE1rios copiados, sem dados de clientes.")}catch{ke("copy",m)}}function nd(m,w){let H=e.clients.find(Ue=>Ue.id===m.clientId);if(!H){r("Cliente n\xE3o encontrada. Confira o cadastro.");return}ke("whatsapp",{appointment:m,client:H,kind:w,text:Jr(m,H,w),url:Wr(m,H,w)})}function Yg(m){return["Agendado","Confirmado"].includes(m.status)?(0,d.jsxs)("div",{className:"whatsapp-actions",children:[(0,d.jsxs)("button",{onClick:()=>nd(m,"booking"),children:[(0,d.jsx)(Ll,{size:14}),"Enviar agendamento"]}),(0,d.jsxs)("button",{onClick:()=>nd(m,"reminder"),children:[(0,d.jsx)(_u,{size:14}),"Enviar lembrete"]})]}):null}function pf(m){if(m.status!=="Realizado")return null;let w=cg(m,e);return(0,d.jsxs)("div",{className:"next-maintenance",children:[(0,d.jsxs)("div",{children:[(0,d.jsx)("span",{children:w?w.status==="Realizado"?"MANUTEN\xC7\xC3O J\xC1 REALIZADA":"MANUTEN\xC7\xC3O AGENDADA":"PR\xD3XIMA MANUTEN\xC7\xC3O PREVISTA"}),(0,d.jsxs)("strong",{children:[_v(w?.date||Vt(m,e)),w?" \xE0s "+w.time:""]})]}),(0,d.jsxs)("button",{className:"outline",onClick:()=>ke("appointment",w||pg(m,e)),children:[(0,d.jsx)(Bu,{size:15}),w?"Ver manuten\xE7\xE3o":"Agendar manuten\xE7\xE3o"]})]})}async function completeAppointment(appointment) {
   if (s || !u || !["Agendado", "Confirmado"].includes(appointment.status)) return;
 
-  const completed = {...appointment, status: "Realizado", pending: false};
+  if (!window.AS_openCompletion) { alert("Recarregue a agenda para registrar o procedimento."); return; }
+  window.AS_openCompletion(appointment, ql(appointment.clientId), async updated => {
+  const completed = {...updated, status: "Realizado", pending: false};
   const appointments = e.appointments.map(item => item.id === completed.id ? completed : item);
   if (await we({...e, appointments})) {
     window.dispatchEvent(new Event("agenda-appointment-completed"));
     ke("completed", completed);
+    return true;
   }
+  return false;
+  });
 }
 let dd=mg(e);
 const visibleWeekAppointments = ce.appointments.filter(appointment => appointment.status !== "Realizado");
