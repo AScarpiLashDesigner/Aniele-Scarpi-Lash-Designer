@@ -52,7 +52,7 @@ async function preparePhoto(file) {
   }
 }
 
-function procedureForm(db, ownerId, appointment) {
+function procedureForm(db, ownerId, appointment, onSaved) {
   const details = element("details", null, "as-procedure-details");
   details.append(element("summary", "Informações do procedimento"));
   const form = element("form", null, "as-procedure-form");
@@ -82,7 +82,7 @@ function procedureForm(db, ownerId, appointment) {
   const remove = element("button", "Remover foto");
   remove.type = "button";
   remove.hidden = true;
-  const save = element("button", "Salvar procedimento");
+  const save = element("button", onSaved ? "Salvar e concluir atendimento" : "Salvar procedimento");
   save.type = "submit";
   controls.append(photoLabel, preview, remove, save);
   form.append(status, controls);
@@ -164,6 +164,7 @@ function procedureForm(db, ownerId, appointment) {
       }
       revision = data.revisao;
       status.textContent = "Procedimento salvo.";
+      if (onSaved) await onSaved();
     } catch {
       status.textContent = "Não foi possível salvar. Confira a conexão e tente novamente.";
     } finally {
@@ -226,4 +227,31 @@ export async function showProcedureHistory(db, target, client, user) {
   } catch {
     message.textContent = "Não foi possível carregar o histórico. Reabra a ficha para tentar novamente.";
   }
+}
+
+export function openCompletionForm(db, ownerId, appointment, clientName, onComplete) {
+  const dialog = document.createElement("dialog");
+  dialog.style.cssText = "width:min(92vw,600px);max-height:85vh;overflow:auto;border:1px solid #ead8d5;border-radius:16px;padding:24px;background:#fffaf9;color:#67483e";
+  const title = element("h2","Registrar atendimento realizado");
+  const info = element("p",clientName+" · "+formatDate(appointment.date)+" · "+appointment.technique);
+  const extra = {};
+  for (const [key,label,type,value] of [
+    ["technique","Técnica realizada","text",appointment.technique],
+    ["notes","Observações (inclua curvatura, espessura e cola)","textarea",appointment.notes],
+    ["maintenance","Próxima manutenção (em branco: cálculo automático)","date",appointment.maintenance]
+  ]) {
+    const wrapper=element("label",label); wrapper.style.cssText="display:grid;gap:5px;margin:10px 0";
+    const input=element(type==="textarea"?"textarea":"input"); if(type!=="textarea")input.type=type;
+    input.value=value||""; extra[key]=input; wrapper.append(input); dialog.append(wrapper);
+  }
+  dialog.prepend(title,info);
+  const details=procedureForm(db,ownerId,appointment,async()=>{
+    const updated={...appointment,technique:extra.technique.value.trim()||appointment.technique,notes:extra.notes.value,maintenance:extra.maintenance.value};
+    if(await onComplete(updated)) dialog.close();
+    else throw Error("Não foi possível concluir.");
+  });
+  const cancel=element("button","Cancelar");cancel.type="button";cancel.onclick=()=>dialog.close();
+  dialog.append(details,cancel);document.body.append(dialog);
+  dialog.addEventListener("close",()=>dialog.remove(),{once:true});
+  dialog.showModal();details.open=true;
 }
