@@ -30,7 +30,7 @@ window.location.href="./clientes.html";
 </style><div id="as-ficha-backdrop"><section id="as-ficha-dialog" role="dialog" aria-modal="true" aria-label="Ficha da cliente"><button id="as-ficha-close" type="button">Fechar</button><h2>Ficha da cliente</h2><div id="as-ficha-content"></div><div id="as-ficha-history"></div><div id="as-ficha-anamnese"></div><div id="as-ficha-actions"></div></section></div>
 <script type="module">
 import {createClient} from "https://esm.sh/@supabase/supabase-js@2.57.0";
-import {showProcedureHistory} from "./procedimentos.js?v=1";
+import {showProcedureHistory,openCompletionForm} from "./procedimentos.js?v=20261201-concluir";
 import {installPreviousAppointment} from "./ultimo-atendimento.js?v=20261129-ultimo";
 const cfg=window.AS_AGENDA_CONFIG;
 function agendaSession(){
@@ -39,6 +39,7 @@ function agendaSession(){
 }
 const db=createClient(cfg.url,cfg.key,{accessToken:async()=>agendaSession()?.access_token||null});
 installPreviousAppointment(db,agendaSession,document.getElementById("root"));
+window.AS_openCompletion=(appointment,name,callback)=>{const owner=agendaSession()?.user?.id;if(!owner)throw Error("Entre na agenda novamente.");openCompletionForm(db,owner,appointment,name,callback)};
 const backdrop=document.getElementById("as-ficha-backdrop"),content=document.getElementById("as-ficha-content"),actions=document.getElementById("as-ficha-actions");
 const history=document.getElementById("as-ficha-history"), anam=document.getElementById("as-ficha-anamnese");
 let fichaRequest=0;
@@ -79,7 +80,7 @@ a.href="./clientes.html?cliente="+encodeURIComponent(row.id);a.textContent="Edit
 };
 </script><script>
 (function(){function install(){const nav=document.querySelector("nav");if(!nav||document.getElementById("as-online-requests"))return;const b=document.createElement("button");b.id="as-online-requests";b.type="button";b.textContent="✉ Solicitações online";b.onclick=()=>location.href="./solicitacoes.html";nav.append(b)}new MutationObserver(install).observe(document.getElementById("root"),{childList:true,subtree:true});install()})();
-</script><script>(function(){function install(){const nav=document.querySelector("nav");if(!nav||document.getElementById("as-finance-nav"))return;const b=document.createElement("button");b.type="button";b.id="as-finance-nav";b.textContent="R$ Financeiro";b.onclick=()=>location.href="./financeiro.html";nav.append(b)}new MutationObserver(install).observe(document.getElementById("root"),{childList:true,subtree:true});install()})();</script><noscript>Ative o JavaScript para abrir a agenda.</noscript><script src="./config.js"></script><script src="./excluir-cliente.js?v=20261117-1"></script><script src="./precos.js?v=1"></script><script type="module" src="./app.js?v=20261129-ultimo"></script><script src="./manutencoes.js?v=20261129-agendar" defer></script><script src="./desempenho.js?v=20261116-parceria3" defer></script><script src="./pos-atendimento.js?v=20261116-contatos2" defer></script><script src="./painel-inicial.js?v=20261122-atalhos" defer></script><script src="./horarios-livres.js?v=20261125-previa-salva" defer></script><script src="./avaliacoes-nav.js?v=20261116-1" defer></script><script src="../site-privacidade.js?v=20261117-2" defer></script><script src="./acessos-nav.js?v=20261117-2" defer></script></body></html>
+</script><script>(function(){function install(){const nav=document.querySelector("nav");if(!nav||document.getElementById("as-finance-nav"))return;const b=document.createElement("button");b.type="button";b.id="as-finance-nav";b.textContent="R$ Financeiro";b.onclick=()=>location.href="./financeiro.html";nav.append(b)}new MutationObserver(install).observe(document.getElementById("root"),{childList:true,subtree:true});install()})();</script><noscript>Ative o JavaScript para abrir a agenda.</noscript><script src="./config.js"></script><script src="./excluir-cliente.js?v=20261117-1"></script><script src="./precos.js?v=1"></script><script type="module" src="./app.js?v=20261201-concluir"></script><script src="./manutencoes.js?v=20261129-agendar" defer></script><script src="./desempenho.js?v=20261116-parceria3" defer></script><script src="./pos-atendimento.js?v=20261116-contatos2" defer></script><script src="./painel-inicial.js?v=20261122-atalhos" defer></script><script src="./horarios-livres.js?v=20261125-previa-salva" defer></script><script src="./avaliacoes-nav.js?v=20261116-1" defer></script><script src="../site-privacidade.js?v=20261117-2" defer></script><script src="./acessos-nav.js?v=20261117-2" defer></script></body></html>
 
 
 
