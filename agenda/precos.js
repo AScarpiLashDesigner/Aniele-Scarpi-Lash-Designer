@@ -39,7 +39,7 @@
   const bound = new WeakSet();
   function bind(form) {
     if (!form || bound.has(form)) return;
-    const { technique, price, status } = form.elements;
+    const { technique, price, status, procedure } = form.elements;
     if (!technique || !price) return;
     bound.add(form);
     const options = form.querySelector("#techniques");
@@ -54,11 +54,13 @@
     let manual = false;
     async function prefill() {
       const selected = technique.value;
-      const value = await suggest(selected);
-      if (!manual && technique.value === selected) price.value = value ?? "";
+      const kind = procedure?.value;
+      const value = await suggest(kind === "Manutenção" ? suggestedMaintenance(selected) : selected);
+      if (!manual && technique.value === selected && procedure?.value === kind) price.value = value ?? "";
     }
     price.addEventListener("input", () => { manual = true; });
     technique.addEventListener("input", prefill);
+    procedure?.addEventListener("change", prefill);
     if (!price.value && status.value === "Agendado") prefill();
   }
 
