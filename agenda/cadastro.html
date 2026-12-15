@@ -30,13 +30,14 @@ function validateAnswers(){
  clearFieldErrors();const v=Object.fromEntries(new FormData(form)),problems=[];const fail=(key,msg)=>{showFieldError(key,msg);problems.push({key,msg})};
  for(const el of form.querySelectorAll("[data-required=true]"))if(!v[el.name])fail(el.name,"Selecione Sim ou Não para continuar.");
  const declarations=[["informacoes_verdadeiras","Para enviar, confirme que as informações prestadas são verdadeiras."],["ciente_riscos","Para enviar, confirme que está ciente dos possíveis riscos e cuidados."],["autoriza_procedimento","Para enviar, é necessário autorizar a realização do procedimento."]];
- for(const [key,msg] of declarations)if(v[key]!=="Sim")fail(key,msg);
+ for(const [key,msg] of declarations)if(v[key]&&v[key]!=="Sim")fail(key,msg);
  const conditional=[["alergia_conhecida","qual_alergia","Você informou que possui alergia. Descreva qual."],["medicamento_continuo","qual_medicamento","Você informou que usa medicamento contínuo. Informe qual."],["condicao_ocular","qual_condicao","Você informou uma condição ocular. Descreva qual."]];
  for(const [trigger,key,msg] of conditional)if(v[trigger]==="Sim"&&!v[key]?.trim())fail(key,msg);
  if(problems.length){errorBox.hidden=false;errorBox.querySelector("ul").innerHTML=problems.map(p=>"<li>"+p.msg+"</li>").join("");status.className="error";status.textContent="Não foi possível enviar: corrija os campos indicados em vermelho.";const first=document.getElementById(problems[0].key);first?.scrollIntoView({behavior:"smooth",block:"center"});first?.focus({preventScroll:true});return false}return true
 }
 form.addEventListener("input",e=>{if(e.target.classList.contains("field-invalid")){e.target.classList.remove("field-invalid");const box=document.getElementById(e.target.id+"-error");if(box)box.hidden=true}});
 form.addEventListener("change",e=>{if(e.target.classList.contains("field-invalid")){e.target.classList.remove("field-invalid");const box=document.getElementById(e.target.id+"-error");if(box)box.hidden=true}});
+consent.addEventListener("change",()=>{if(consent.checked){consent.classList.remove("field-invalid");consentError.hidden=true}});
 
 function validate(){
  clearFieldErrors();const v=Object.fromEntries(new FormData(form)),problems=[];const fail=(key,msg)=>{showFieldError(key,msg);problems.push({key,msg})};
