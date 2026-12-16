@@ -74,7 +74,20 @@ add("Anamnese","Ainda não cadastrada na ficha digital.",anam);
 a.href="./clientes.html";a.textContent="Completar cadastro e anamnese";actions.append(a);return;
 }
 add("Nascimento",row.nascimento);add("Instagram",row.instagram);add("Técnica desejada",row.tecnica_desejada);add("Observações internas",row.observacoes_internas);add("Anamnese",row.anamnese_at?"Preenchida":"Pendente",anam);
-if(row.anamnese)for(const [k,v] of Object.entries(row.anamnese))add(labels[k]||k,v,anam);
+if(row.anamnese){
+for(const [k,v] of Object.entries(row.anamnese)){
+if(k==="signature_data_url"||k==="signature_signed_at"||k==="signature_terms_version")continue;
+add(labels[k]||k,v,anam);
+}
+if(row.anamnese.signature_data_url){
+const section=document.createElement("section");section.style.cssText="margin:14px 0;padding:14px;border:1px solid #eaded8;border-radius:10px;background:#fff";
+const title=document.createElement("strong");title.textContent="Assinatura da cliente";
+const img=document.createElement("img");img.src=row.anamnese.signature_data_url;img.alt="Assinatura manuscrita da cliente";img.style.cssText="display:block;width:100%;max-width:420px;height:110px;object-fit:contain;background:#fff;border:1px solid #eaded8;border-radius:8px;margin-top:9px";
+section.append(title,img);
+if(row.anamnese.signature_signed_at){const stamp=document.createElement("p");stamp.style.cssText="margin:7px 0 0;color:#756b67;font-size:13px";stamp.textContent="Assinada em "+new Date(row.anamnese.signature_signed_at).toLocaleString("pt-BR");section.append(stamp)}
+anam.append(section);
+}
+}
 a.href="./clientes.html?cliente="+encodeURIComponent(row.id);a.textContent="Editar ficha e enviar WhatsApp";actions.append(a);
 }catch(err){if(request===fichaRequest){loading.remove();add("Erro ao consultar",err.message||"Tente novamente",anam)}}
 };
