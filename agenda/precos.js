@@ -45,7 +45,7 @@
     const options = form.querySelector("#techniques");
     catalog().then(entries => {
       if (!options || !entries.length) return;
-      for (const name of [...entries.map(entry => entry.name), ...entries.map(entry => suggestedMaintenance(entry.name)), "Volume a definir no procedimento"]) {
+      for (const name of [...entries.map(entry => entry.name), ...entries.map(entry => suggestedMaintenance(entry.name)), "Técnica a definir no procedimento"]) {
         const option = document.createElement("option");
         option.value = name;
         options.append(option);
