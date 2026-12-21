@@ -43,9 +43,15 @@
     if (!technique || !price) return;
     bound.add(form);
     const options = form.querySelector("#techniques");
+    if (options && !Array.from(options.options).some(option => option.value === "Técnica a definir no procedimento")) {
+      const option = document.createElement("option");
+      option.value = "Técnica a definir no procedimento";
+      options.append(option);
+    }
     catalog().then(entries => {
-      if (!options || !entries.length) return;
-      for (const name of [...entries.map(entry => entry.name), ...entries.map(entry => suggestedMaintenance(entry.name)), "Técnica a definir no procedimento"]) {
+      if (!options) return;
+      for (const name of [...entries.map(entry => entry.name), ...entries.map(entry => suggestedMaintenance(entry.name))]) {
+        if (Array.from(options.options).some(option => option.value === name)) continue;
         const option = document.createElement("option");
         option.value = name;
         options.append(option);
