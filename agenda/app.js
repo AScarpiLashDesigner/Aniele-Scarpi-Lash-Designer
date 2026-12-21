@@ -73,6 +73,7 @@ function mf(m) {
               canComplete
                 ? (0,d.jsx)("button", {type: "button", className: "text-button", disabled: s || !u, onClick: () => completeAppointment(m), children: "Conclu\xEDdo"})
                 : (0,d.jsx)("span", {className: "badge " + (pending ? "pending" : m.status === "Realizado" ? "done" : ""), children: pending ? "Confirmar" : m.status === "Realizado" ? "Conclu\xEDdo" : m.status}),
+              (0,d.jsx)("button", {type: "button", className: "text-button", disabled: !e.clients.some(client => client.id === m.clientId), onClick: () => { const client = e.clients.find(client => client.id === m.clientId); if (client && window.AS_openFicha) window.AS_openFicha(client); }, children: "Abrir ficha"}),
               (0,d.jsx)("button", {type: "button", className: "text-button", disabled: s || !u, onClick: () => ke("appointment", m), children: "Editar"}),
               (0,d.jsx)("button", {type: "button", className: "text-button", disabled: s || !u, onClick: () => deleteAppointment(m), children: "Excluir"})
             ]
