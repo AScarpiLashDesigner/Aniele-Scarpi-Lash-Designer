@@ -1203,3 +1203,89 @@ footer i{
 ::-webkit-scrollbar-thumb:hover{
     background:#A88430;
 }
+
+/*==================================================
+   AJUSTE DOS SERVIÇOS NO CELULAR
+   Cards compactos em duas colunas
+==================================================*/
+
+@media (max-width: 768px) {
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        align-items: start;
+    }
+
+    .card {
+        border-radius: 18px;
+    }
+
+    .card:hover {
+        transform: none;
+    }
+
+    .card img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .card h3 {
+        padding: 13px 12px 5px;
+        font-size: 17px;
+        line-height: 1.25;
+    }
+
+    .card p {
+        padding: 0 12px;
+        font-size: 12px;
+        line-height: 1.5;
+        min-height: 0;
+    }
+
+    .preco {
+        font-size: 20px;
+        padding: 12px;
+    }
+
+    .manutencao {
+        padding: 0 12px 14px;
+        margin-top: -3px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .cards {
+        gap: 12px;
+    }
+
+    .card {
+        border-radius: 15px;
+    }
+
+    .card img {
+        height: 135px;
+    }
+
+    .card h3 {
+        padding: 11px 10px 4px;
+        font-size: 15px;
+    }
+
+    .card p {
+        padding: 0 10px;
+        font-size: 11px;
+    }
+
+    .preco {
+        font-size: 18px;
+        padding: 10px;
+    }
+
+    .manutencao {
+        padding: 0 10px 12px;
+        font-size: 14px;
+    }
+}
